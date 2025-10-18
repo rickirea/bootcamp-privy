@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { PrivyProvider } from "@privy-io/react-auth";
-import { toSolanaWalletConnectors } from "@privy-io/react-auth/solana";
-import { createSolanaRpc, createSolanaRpcSubscriptions } from "@solana/kit";
+import { PrivyProvider } from '@privy-io/react-auth';
+import { toSolanaWalletConnectors } from '@privy-io/react-auth/solana';
+import { createSolanaRpc, createSolanaRpcSubscriptions } from '@solana/kit';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -11,28 +11,32 @@ export function Providers({ children }: { children: React.ReactNode }) {
       config={{
         solana: {
           rpcs: {
-            "solana:mainnet": {
+            'solana:mainnet': {
               rpc: createSolanaRpc(
-                process.env.NEXT_PUBLIC_SOLANA_RPC_URL as string,
+                process.env.NEXT_PUBLIC_SOLANA_RPC_URL as string
               ),
               rpcSubscriptions: createSolanaRpcSubscriptions(
-                "wss://api.mainnet-beta.solana.com",
+                'wss://api.mainnet-beta.solana.com'
               ),
             },
           },
         },
         appearance: {
           showWalletLoginFirst: true,
-          walletChainType: "solana-only",
+          walletChainType: 'solana-only',
         },
-        loginMethods: ["wallet", "email"],
+        //loginMethods: ['wallet', 'email'],
+        loginMethods: ['email'],
         externalWallets: {
           solana: {
             connectors: toSolanaWalletConnectors(),
           },
         },
         embeddedWallets: {
-          createOnLogin: "all-users",
+          createOnLogin: 'off',
+          solana: {
+            createOnLogin: 'users-without-wallets',
+          },
         },
       }}
     >
